@@ -71,7 +71,7 @@ export default function App() {
       <main className="page">
         <header className="page-header">
           <h1>how the world sees AI</h1>
-          <p className="subtitle">a recursive look at AI in it's most tangible form: a language models</p>
+          <p className="subtitle">a recursive look at AI in it's most tangible form</p>
           <p className="intro">lorem ipsum</p>
         </header>
 

@@ -7,8 +7,8 @@
  *   body     – regular text under that: any JSX (paragraphs, lists, images…) (optional)
  *   related  – list of other ids, shown as clickable cards under "Related" (optional)
  *
- * Entries don't have to belong to a part of the mockup: `harness`, `blackbox` and
- * `agents` are only reachable from the Related cards on the Models page.
+ * Entries don't have to belong to a part of the mockup: they can be reached
+ * only through Related cards: Models → Black Box / Agents, then Agents → Harness.
  */
 
 export const HOTSPOTS = {
@@ -41,7 +41,7 @@ export const HOTSPOTS = {
       </>
     ),
     // ids of pages shown as cards under "Related" (pictures in components/RelatedVisuals.jsx)
-    related: ['harness', 'blackbox', 'agents'],
+    related: ['blackbox', 'agents', 'huggingface'],
   },
   pretraining: {
     title: 'Pre-training',
@@ -71,11 +71,36 @@ export const HOTSPOTS = {
   // ----- pages opened from "Related" cards -----
   harness: {
     title: 'Harness',
+    subtitle: 'Examples: Codex, Claude Code, Cognition, Cursor',
+    body: (
+      <>
+        <p>A harness serves models. It’s the interface that makes these models usable.</p>
+        <p>
+          For example, Claude Code is a specialized coding harness. It organizes
+          all the components that a model might need to do reasoning tasks. In
+          Claude Code’s case, one of the harness’s tasks is to provide the
+          infrastructure for files to be read/written.
+        </p>
+      </>
+    ),
   },
   blackbox: {
     title: '“Black Box”',
   },
+  huggingface: {
+    title: 'HuggingFace',
+    body: (
+      <>
+        <p>
+          HuggingFace is a one-stop shop for anyone interested in manipulating
+          models. You can access and download various open-source models and
+          training data for free.
+        </p>
+      </>
+    ),
+  },
   agents: {
     title: 'Agents',
+    related: ['harness'],
   },
 }

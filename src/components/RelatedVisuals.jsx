@@ -1,5 +1,6 @@
 import claudeLogo from '../assets/logos/claude.svg'
 import openaiLogo from '../assets/logos/openai.svg'
+import huggingfaceLogo from '../assets/logos/huggingface.svg'
 
 /**
  * Pictures for the "Related" cards on detail pages, keyed by content id.
@@ -66,8 +67,13 @@ function AgentDoodle() {
   )
 }
 
+function HuggingFaceLogo() {
+  return <img className="hf-logo" src={huggingfaceLogo} alt="" />
+}
+
 export const RELATED_VISUALS = {
   harness: <HarnessLogos />,
   blackbox: <BlackBox />,
   agents: <AgentDoodle />,
+  huggingface: <HuggingFaceLogo />,
 }

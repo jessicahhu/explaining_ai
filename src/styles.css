@@ -676,6 +676,8 @@ html, body {
 .related-card:hover .black-box { transform: rotate(-4deg) scale(1.05); }
 
 .agent-doodle { width: 130px; height: 112px; color: #1a1a1a; }
+.hf-logo { width: 84px; height: 84px; transition: transform 0.2s; }
+.related-card:hover .hf-logo { transform: scale(1.08); }
 .related-card:hover .agent-doodle { transform: rotate(-3deg); transition: transform 0.2s; }
 
 /* ---------- Sources link + page ---------- */
