@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ChatMockup from './components/ChatMockup.jsx'
-import InfoPopup from './components/InfoPopup.jsx'
+import FullView from './components/FullView.jsx'
 import { HotspotContext } from './components/Hotspot.jsx'
-import { HOTSPOTS } from './content.jsx'
 
 const CLOSE_DELAY_MS = 180
 
@@ -15,15 +14,11 @@ export default function App() {
   const activeRef = useRef(null)
   activeRef.current = active
 
-  const cancelClose = useCallback(() => {
-    clearTimeout(closeTimer.current)
-  }, [])
-
-  // Hovering/focusing previews a popup; clicking pins it open.
+  // Hovering/focusing highlights a part; clicking opens its detail view.
   const open = useCallback((id, el, pinned) => {
     clearTimeout(closeTimer.current)
     setActive((prev) => {
-      // Don't let a hover replace a different pinned popup.
+      // Don't let a hover replace an open detail view.
       if (prev?.pinned && !pinned && prev.id !== id) return prev
       // Clicking the already-pinned hotspot toggles it closed.
       if (pinned && prev?.pinned && prev.id === id) return null
@@ -46,8 +41,8 @@ export default function App() {
     setEngaged(false)
   }, [])
 
-  // Escape closes the popup first, then freezes the mockup again.
-  // Clicking outside closes a pinned popup.
+  // Escape closes the detail view first, then freezes the mockup again.
+  // Clicking outside closes the detail view.
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== 'Escape') return
@@ -55,7 +50,7 @@ export default function App() {
       else disengage()
     }
     const onDown = (e) => {
-      if (e.target.closest('[data-hotspot], .info-popup')) return
+      if (e.target.closest('[data-hotspot], .fullview')) return
       close()
     }
     window.addEventListener('keydown', onKey)
@@ -77,32 +72,37 @@ export default function App() {
         <header className="page-header">
           <h1>how the world sees AI</h1>
           <p className="subtitle">a recursive look at AI in it's most tangible form: a language models</p>
-          <p className="intro">Lorem ipsum</p>
+          <p className="intro">lorem ipsum</p>
         </header>
 
-        <div className={`stage ${engaged ? 'is-engaged' : ''}`}>
+        <div className={`mock-stage ${engaged ? 'is-engaged' : ''}`}>
           {engaged && (
             <button type="button" className="stage-close" onClick={disengage}>
               Close <span aria-hidden="true">×</span>
             </button>
           )}
-          <ChatMockup frozen={!engaged} onActivate={engage} dimmed={!!active} />
+          <ChatMockup
+            frozen={!engaged}
+            onActivate={engage}
+            dimmed={!!active && !active.pinned}
+          >
+            {/* click = detail view filling the mockup; hover = highlight only */}
+            {active?.pinned && (
+              <FullView
+                key={active.id}
+                id={active.id}
+                onClose={close}
+              />
+            )}
+          </ChatMockup>
         </div>
+
+        <a className="sources-link" href="sources.html">
+          Sources &amp; Additional Resources <span aria-hidden="true">→</span>
+        </a>
       </main>
 
       {engaged && <div className="stage-backdrop" onClick={disengage} aria-hidden="true" />}
-
-      {active && (
-        <InfoPopup
-          key={active.id}
-          hotspot={HOTSPOTS[active.id]}
-          anchor={active.el}
-          pinned={active.pinned}
-          onClose={close}
-          onMouseEnter={cancelClose}
-          onMouseLeave={scheduleClose}
-        />
-      )}
     </HotspotContext.Provider>
   )
 }

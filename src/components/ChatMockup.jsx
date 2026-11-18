@@ -121,7 +121,7 @@ const Logo = () => (
   </svg>
 )
 
-export default function ChatMockup({ frozen, onActivate, dimmed }) {
+export default function ChatMockup({ frozen, onActivate, dimmed, children }) {
   const tokens = useThinkingCounter(frozen)
   const typed = useTypewriter(PROMPTS, frozen)
   const { activeId } = useContext(HotspotContext)
@@ -204,6 +204,9 @@ export default function ChatMockup({ frozen, onActivate, dimmed }) {
 
       {/* dims the rest of the mockup while a popup is open; the active hotspot sits above it */}
       {dimmed && <div className="mockup-dim" aria-hidden="true" />}
+
+      {/* detail view for a clicked part, covering the whole mockup */}
+      {children}
 
       {frozen && (
         <button type="button" className="freeze-overlay" onClick={onActivate}>
