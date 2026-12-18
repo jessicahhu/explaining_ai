@@ -154,6 +154,9 @@ export default function ChatMockup({ frozen, onActivate, dimmed, children }) {
           <Hotspot id="posttraining" className="stage" label="About post-training">
             Post-training
           </Hotspot>
+          <Hotspot id="memory" className="stage" label="About memory">
+            Memory
+          </Hotspot>
         </nav>
 
         <div className="side-user">
@@ -179,14 +182,18 @@ export default function ChatMockup({ frozen, onActivate, dimmed, children }) {
             I can't help you with this.
           </Hotspot>
 
-          <Hotspot id="thinking" className="thinking" label="About thinking tokens">
-            <span className="shimmer">Thinking</span>
-            <span className="token-count">· {formatTokens(tokens)} tokens</span>
-          </Hotspot>
+          <div className="thinking">
+            <Hotspot id="thinking" className="thinking-part" label="About chain of thought">
+              <span className="shimmer">Thinking</span>
+            </Hotspot>
+            <Hotspot id="tokens" className="thinking-part" label="About tokens">
+              <span className="token-count">· {formatTokens(tokens)} tokens</span>
+            </Hotspot>
+          </div>
         </div>
 
         <div className="composer">
-          <Hotspot id="context" className="input" label="About the input box">
+          <Hotspot id="prompts" className="input" label="About prompts">
             <span className="composer-icon"><IconPlus /></span>
             <span className="typed" aria-label={typed}>
               {[...typed].map((ch, idx) => (
@@ -194,9 +201,11 @@ export default function ChatMockup({ frozen, onActivate, dimmed, children }) {
               ))}
               <span className="caret" />
             </span>
-            <span className="composer-icon"><IconMic /></span>
           </Hotspot>
-          <Hotspot id="send" className="send" label="About the send button">
+          <Hotspot id="context" className="mic" label="About multimodal input">
+            <IconMic />
+          </Hotspot>
+          <Hotspot id="inference" className="send" label="About inference">
             <IconArrowUp />
           </Hotspot>
         </div>

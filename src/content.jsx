@@ -8,7 +8,7 @@
  *   related  – list of other ids, shown as clickable cards under "Related" (optional)
  *
  * Entries don't have to belong to a part of the mockup: they can be reached
- * only through Related cards: Models → Black Box / Agents, then Agents → Harness.
+ * only through Related cards: Models → Black Box / Agents / Harness / HuggingFace, then Agents → Harness.
  */
 
 export const HOTSPOTS = {
@@ -41,31 +41,170 @@ export const HOTSPOTS = {
       </>
     ),
     // ids of pages shown as cards under "Related" (pictures in components/RelatedVisuals.jsx)
-    related: ['blackbox', 'agents', 'huggingface'],
+    related: ['blackbox', 'agents', 'harness', 'huggingface'],
   },
   pretraining: {
     title: 'Pre-training',
+    subtitle: 'Examples: web pages, books, Wikipedia, computer code',
+    body: (
+      <>
+        <p>
+          Pre-training is the first and biggest stage of training: it’s where
+          the model learns most of what it knows.
+        </p>
+        <p>
+          The model reads a huge amount of text and practices one task over and
+          over: predicting the next word. By doing this billions of times, it
+          picks up grammar, facts about the world, and how to reason. In simple
+          terms, this is the apprentice reading every book in the library
+          before starting work.
+        </p>
+        <p>
+          After pre-training, the model knows a lot, but it isn’t helpful yet.
+          It can continue text, but it doesn’t know how to answer questions or
+          follow instructions.
+        </p>
+      </>
+    ),
   },
   midtraining: {
     title: 'Mid-training',
+    subtitle: 'Examples: math, computer code, long documents, other languages',
+    body: (
+      <>
+        <p>
+          Mid-training happens between pre-training and post-training: it’s
+          where the model gets extra practice in specific areas.
+        </p>
+        <p>
+          The model keeps learning the same way it did in pre-training, but
+          now it reads higher-quality data that is focused on the skills we
+          want it to be better at. In simple terms, this is the apprentice
+          taking specialized classes after a general education.
+        </p>
+      </>
+    ),
   },
   posttraining: {
     title: 'Post-training',
+    subtitle: 'Examples: fine-tuning, RLHF, Constitutional AI',
+    body: (
+      <>
+        <p>
+          Post-training is the last stage of training: it’s where the model
+          learns how to be helpful.
+        </p>
+        <p>
+          The model is shown examples of good answers and is rewarded when its
+          answers are helpful, honest, and safe. People (and sometimes other
+          models) rate its answers so it learns what a good response looks
+          like. In simple terms, this is the apprentice learning on the job
+          from a mentor who gives feedback.
+        </p>
+        <p>
+          For example, post-training is what turns a model that only continues
+          text into an assistant like ChatGPT or Claude that can hold a
+          conversation and follow instructions.
+        </p>
+      </>
+    ),
   },
   safety: {
-    title: 'Safety & alignment',
+    title: 'Safety & Alignment',
+    subtitle: 'Examples: red-teaming, Constitutional AI, model evaluations',
+    body: (
+      <>
+        <p>
+          Safety and alignment is the work of making sure a model does what
+          people actually want: it’s how we keep models helpful, honest, and
+          harmless.
+        </p>
+        <p>
+          <strong>Alignment</strong> means the model’s goals and behavior match
+          our values. <strong>Safety</strong> means the model doesn’t cause
+          harm, even when someone tries to misuse it. In simple terms, this is
+          making sure the apprentice is not only skilled, but also trustworthy.
+        </p>
+        <p>
+          For example, before a model is released, teams test it by trying to
+          get it to do harmful things (this is called red-teaming). What they
+          find is used to improve the model during post-training, like teaching
+          it when to refuse.
+        </p>
+      </>
+    ),
+    related: ['evals', 'hallucination'],
   },
   thinking: {
-    title: 'Thinking……2k tokens',
+    title: 'Chain of Thought',
+    subtitle: 'Examples: Claude’s extended thinking, OpenAI’s o-series, DeepSeek-R1',
+    body: (
+      <>
+        <p>
+          Chain of thought is when a model thinks step by step before it
+          answers: it’s what you see when a chat app says “Thinking…”.
+        </p>
+        <p>
+          Instead of answering right away, the model writes out its reasoning
+          first, breaking a hard problem into smaller steps and checking its
+          work along the way. In simple terms, this is the apprentice working
+          out a problem on scratch paper before giving the final answer.
+        </p>
+        <p>
+          The counter next to “Thinking…” shows how many tokens (small pieces
+          of words) the model has used to think. More thinking usually helps
+          with harder problems like math and coding, but it takes longer and
+          costs more.
+        </p>
+      </>
+    ),
   },
   refusal: {
     title: 'Refusal',
+    subtitle: 'Examples: “I can’t help with that,” “I’m not able to do that”',
+    body: (
+      <>
+        <p>
+          A refusal is when a model declines to do what it was asked: it’s one
+          of the ways a model stays safe.
+        </p>
+        <p>
+          Models learn when to refuse during post-training. For example, a
+          model might refuse to explain how to build a weapon or write harmful
+          code. In simple terms, this is the apprentice knowing which jobs to
+          turn down.
+        </p>
+        <p>
+          Refusals are a balance. If a model refuses too little, it can be
+          misused. If it refuses too much, it becomes less helpful, like
+          turning down harmless requests that only sound risky.
+        </p>
+      </>
+    ),
   },
   context: {
-    title: 'Input box',
-  },
-  send: {
-    title: 'Send button',
+    title: 'Multimodal',
+    subtitle: 'Examples: text, pictures, voice, files, videos',
+    body: (
+      <>
+        <p>
+          A multimodal model can understand more than one type of input: it’s
+          what lets you talk to a model in different ways, not only by typing.
+        </p>
+        <p>
+          In the input box, the <strong>+</strong> button lets you attach
+          pictures and files, and the <strong>microphone</strong> lets you
+          speak instead of type. The model takes all of these in and uses them
+          together to answer. In simple terms, this is the apprentice being
+          able to read, look, and listen, not only read.
+        </p>
+        <p>
+          For example, you can upload a photo of a math problem and ask the
+          model to explain it, or ask your question out loud instead of typing
+          it.
+        </p>
+      </>
+    ),
   },
 
   // ----- pages opened from "Related" cards -----
@@ -74,7 +213,7 @@ export const HOTSPOTS = {
     subtitle: 'Examples: Codex, Claude Code, Cognition, Cursor',
     body: (
       <>
-        <p>A harness serves models. It’s the interface that makes these models usable.</p>
+        <p>A harness serves models: it’s the interface that makes these models usable.</p>
         <p>
           For example, Claude Code is a specialized coding harness. It organizes
           all the components that a model might need to do reasoning tasks. In
@@ -102,5 +241,184 @@ export const HOTSPOTS = {
   agents: {
     title: 'Agents',
     related: ['harness'],
+  },
+
+  // ----- added later -----
+  // Linked from the mockup: memory (sidebar), prompts (input box),
+  // inference (send button), thinking ("Thinking" label), tokens (token counter). Linked from Safety & Alignment's Related cards:
+  // hallucination, evals. Not linked from anywhere yet: training.
+  tokens: {
+    title: 'Tokens',
+    subtitle: 'Examples: “un” + “believ” + “able”, “Hello” + “,” + “ world”',
+    body: (
+      <>
+        <p>
+          A token is a small piece of text: it’s the unit a model reads and
+          writes in.
+        </p>
+        <p>
+          Models don’t see whole sentences or even whole words. Before a model
+          reads your message, the text is split into tokens, which can be a
+          whole word, part of a word, or a single character like a comma. A
+          token is about three-quarters of a word on average. In simple terms,
+          this is the apprentice reading one syllable at a time.
+        </p>
+        <p>
+          Tokens matter because almost everything about a model is measured in
+          them: how much it can remember, how long its answers can be, how fast
+          it responds, and how much it costs to use.
+        </p>
+      </>
+    ),
+  },
+  memory: {
+    title: 'Memory',
+    subtitle: 'Examples: context window, chat history, saved memories',
+    body: (
+      <>
+        <p>
+          A model’s memory is the information it can see while it answers: it’s
+          why a model can follow a conversation but forgets things in a new
+          chat.
+        </p>
+        <p>
+          <strong>Context window.</strong> Every time you send a message, the
+          model rereads the whole conversation so far. The context window is
+          the most tokens it can read at once. If a conversation gets longer
+          than that, the oldest parts get cut off or summarized. In simple
+          terms, this is the apprentice’s desk: it can only work with the papers
+          that fit on it.
+        </p>
+        <p>
+          <strong>Saved memories.</strong> A model doesn’t remember past chats
+          on its own. Some chat apps save notes about you and add them to new
+          conversations so the model seems to remember you.
+        </p>
+      </>
+    ),
+  },
+  hallucination: {
+    title: 'Hallucination',
+    subtitle: 'Examples: made-up quotes, fake sources, wrong dates or numbers',
+    body: (
+      <>
+        <p>
+          A hallucination is when a model confidently says something that isn’t
+          true: it’s one of the biggest reasons to double-check what a model
+          tells you.
+        </p>
+        <p>
+          Models are trained to produce answers that sound right, not to look
+          facts up. When a model doesn’t know something, it may fill the gap
+          with an answer that sounds believable instead of saying “I don’t
+          know.” In simple terms, this is the apprentice guessing instead of
+          admitting they’re unsure.
+        </p>
+        <p>
+          For example, a model might invent a book that doesn’t exist, or cite a
+          court case that never happened. Giving models tools like web search,
+          and training them to say when they’re unsure, helps reduce
+          hallucinations, but doesn’t remove them completely.
+        </p>
+      </>
+    ),
+  },
+  prompts: {
+    title: 'Prompts',
+    subtitle: 'Examples: questions, instructions, system prompts',
+    body: (
+      <>
+        <p>
+          A prompt is the input you give a model: it’s how you tell the model
+          what you want.
+        </p>
+        <p>
+          The way you write a prompt changes the answer you get. Clear
+          instructions, examples, and background information usually lead to
+          better answers. In simple terms, this is how you explain a task to the
+          apprentice: the clearer the instructions, the better the work.
+        </p>
+        <p>
+          <strong>System prompts.</strong> Chat apps also give the model hidden
+          instructions before your message, like what its name is, what tone to
+          use, and what it shouldn’t do. You usually can’t see the system
+          prompt, but it shapes every answer.
+        </p>
+      </>
+    ),
+  },
+  inference: {
+    title: 'Inference',
+    subtitle: 'Examples: answering a question in a chat app, an API call',
+    body: (
+      <>
+        <p>
+          Inference is when a trained model is used to generate an answer: it’s
+          what happens every time you hit send.
+        </p>
+        <p>
+          During inference, the model reads your prompt and writes its answer
+          one token at a time, each time picking the next token based on
+          everything before it. The model doesn’t learn anything new during
+          inference. In simple terms, training is the apprentice going to
+          school; inference is the apprentice doing the job.
+        </p>
+        <p>
+          Training happens once and is very expensive. Inference is cheaper per
+          answer, but it happens millions of times a day, so it takes a lot of
+          computers to serve everyone.
+        </p>
+      </>
+    ),
+  },
+  training: {
+    title: 'Training',
+    subtitle: 'Examples: pre-training, mid-training, post-training',
+    body: (
+      <>
+        <p>
+          Training is how a model learns: it’s the process that turns a blank
+          model into one that is useful.
+        </p>
+        <p>
+          A model starts out knowing nothing. During training, it is shown huge
+          amounts of data and slowly adjusts its weights (billions of internal
+          numbers) to get better at its task. In simple terms, this is the
+          apprentice’s whole education, from the first day of school to the
+          first day on the job.
+        </p>
+        <p>
+          Training usually happens in three stages: pre-training (learning
+          general knowledge), mid-training (extra practice in specific areas),
+          and post-training (learning to be helpful and safe). It takes months
+          and thousands of computer chips.
+        </p>
+      </>
+    ),
+  },
+  evals: {
+    title: 'Benchmarks & Evals',
+    subtitle: 'Examples: SWE-bench, Humanity’s Last Exam, LMArena',
+    body: (
+      <>
+        <p>
+          Benchmarks and evals are tests for models: they’re how we measure what
+          a model can and can’t do.
+        </p>
+        <p>
+          A benchmark is a set of questions or tasks with known answers, like a
+          standardized test. Models are scored on it so they can be compared to
+          each other. An eval is a broader word for any test of a model,
+          including tests for safety. In simple terms, this is the apprentice’s
+          exams.
+        </p>
+        <p>
+          For example, SWE-bench tests whether a model can fix real bugs in
+          code. One problem with benchmarks is that models can end up seeing
+          the test questions during training, so a high score doesn’t always
+          mean the model is that capable.
+        </p>
+      </>
+    ),
   },
 }

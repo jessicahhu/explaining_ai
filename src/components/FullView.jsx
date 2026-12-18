@@ -42,9 +42,15 @@ export default function FullView({ id, onClose }) {
             <h2 className="related-heading">Related</h2>
             <div className="related-row">
               {current.related.map((rid) => (
-                <button key={rid} type="button" className="related-card" onClick={() => go(rid)}>
-                  <span className="related-visual">{RELATED_VISUALS[rid]}</span>
-                  <span className="related-label">{HOTSPOTS[rid].title}</span>
+                <button
+                  key={rid}
+                  type="button"
+                  className="related-card"
+                  onClick={() => go(rid)}
+                  aria-label={HOTSPOTS[rid].title}
+                  title={HOTSPOTS[rid].title}
+                >
+                  {RELATED_VISUALS[rid] ?? HOTSPOTS[rid].title}
                 </button>
               ))}
             </div>
