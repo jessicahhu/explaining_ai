@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ChatMockup from './components/ChatMockup.jsx'
 import FullView from './components/FullView.jsx'
 import { HotspotContext } from './components/Hotspot.jsx'
+import { HOTSPOTS, OPEN_PROBLEMS } from './content.jsx'
 
 const CLOSE_DELAY_MS = 180
 
@@ -70,9 +71,8 @@ export default function App() {
     <HotspotContext.Provider value={ctx}>
       <main className="page">
         <header className="page-header">
-          <h1>how the world sees AI</h1>
-          <p className="subtitle">a recursive look at AI in it's most tangible form</p>
-          <p className="intro">lorem ipsum</p>
+          <h1>How the World Sees AI</h1>
+          <p className="subtitle">a recursive look at AI in its most tangible form</p>
         </header>
 
         <div className={`mock-stage ${engaged ? 'is-engaged' : ''}`}>
@@ -99,6 +99,16 @@ export default function App() {
 
         <section className="open-problems">
           <h2>Open Problems in AI</h2>
+          <ul className="open-problem-list">
+            {OPEN_PROBLEMS.map(({ id, body }) => (
+              <li key={id} className="open-problem">
+                <details>
+                  <summary>{HOTSPOTS[id].title}</summary>
+                  <div className="open-problem-body fullview-body">{body}</div>
+                </details>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <a className="sources-link" href="sources.html">

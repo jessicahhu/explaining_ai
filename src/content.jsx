@@ -155,6 +155,13 @@ export const HOTSPOTS = {
           find is used to improve the model during post-training, like teaching
           it when to refuse.
         </p>
+        <p>
+          <strong>Why it’s an open problem.</strong> Nobody knows yet how to
+          guarantee that a model will always behave safely. Models can be
+          jailbroken, can hallucinate, and are hard to see inside, and these
+          problems get more important as models get more capable and start
+          taking actions on their own.
+        </p>
       </>
     ),
     related: ['evals', 'hallucination', 'jailbreaks'],
@@ -406,6 +413,13 @@ export const HOTSPOTS = {
           on its own. Some chat apps save notes about you and add them to new
           conversations so the model seems to remember you.
         </p>
+        <p>
+          <strong>Why it’s an open problem.</strong> Context windows are
+          limited, and models get worse at using information that is buried in
+          the middle of a long conversation. There is still no good way for a
+          model to keep learning and remembering over weeks or months the way
+          a person does.
+        </p>
       </>
     ),
   },
@@ -534,3 +548,81 @@ export const HOTSPOTS = {
     ),
   },
 }
+
+// Rows under "Open Problems in AI" on the home page, in order.
+// `id` is the page whose title is shown; `body` is the text under the +.
+export const OPEN_PROBLEMS = [
+  {
+    id: 'memory',
+    body: (
+      <>
+        <p>
+          Models only remember what fits in their context window: they forget
+          everything when a new chat starts, and they get worse at using
+          information buried in a long conversation. Unlike a person, a model
+          can’t keep learning from its experiences after training is done.
+        </p>
+        <p><strong>Current approaches.</strong></p>
+        <ul>
+          <li>
+            <strong>Bigger context windows</strong>, so models can read more at
+            once (some now fit over a million tokens).
+          </li>
+          <li>
+            <strong>Summarizing</strong> old parts of a conversation so they
+            take up less space.
+          </li>
+          <li>
+            <strong>Saved memories and notes</strong> that a model writes
+            itself and reads back in later chats.
+          </li>
+          <li>
+            <strong>Search over past information</strong> (called retrieval),
+            so the model only pulls in what it needs.
+          </li>
+          <li>
+            <strong>Continual learning</strong> research, which tries to let
+            models keep learning after training without forgetting what they
+            already know.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 'safety',
+    body: (
+      <>
+        <p>
+          Nobody knows yet how to guarantee that a model will always behave
+          safely and do what we actually want. Models can be jailbroken, can
+          hallucinate, and are hard to see inside, and the stakes rise as
+          models get more capable and start taking actions on their own.
+        </p>
+        <p><strong>Current approaches.</strong></p>
+        <ul>
+          <li>
+            <strong>Post-training</strong> with human feedback and written
+            principles (like Constitutional AI) to teach models good behavior.
+          </li>
+          <li>
+            <strong>Red-teaming and evals</strong> to find dangerous behavior
+            before a model is released.
+          </li>
+          <li>
+            <strong>Interpretability</strong> research to look inside models
+            and catch problems like hidden goals or lying.
+          </li>
+          <li>
+            <strong>Safety filters</strong> that check what goes into and comes
+            out of a model and block harmful requests.
+          </li>
+          <li>
+            <strong>Safety policies</strong> where companies commit to stronger
+            protections as their models become more capable.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+]

@@ -38,7 +38,7 @@ html, body {
 }
 
 .subtitle {
-  margin: 0 0 14px;
+  margin: 0 0 32px;
   color: var(--muted);
   font-size: 17px;
   max-width: 560px;
@@ -49,7 +49,6 @@ html, body {
   margin: 0 0 32px;
   color: var(--ink);
   font-size: 17px;
-  max-width: 640px;
   line-height: 1.6;
 }
 
@@ -701,6 +700,31 @@ html, body {
   font-weight: 400;
   margin: 0 0 14px;
 }
+.open-problem-list { list-style: none; margin: 0; padding: 0; }
+.open-problem {
+  font-size: 19px;
+  border-top: 1px solid #e6e6e6;
+}
+.open-problem summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.open-problem summary::-webkit-details-marker { display: none; }
+.open-problem summary::after {
+  content: '+';
+  font-size: 22px;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.open-problem details[open] summary::after { transform: rotate(45deg); }
+.open-problem-body { padding-bottom: 8px; }
+.open-problem-body ul { margin: 0 0 18px; padding-left: 22px; }
+.open-problem-body li { margin-bottom: 6px; }
+.open-problem:last-child { border-bottom: 1px solid #e6e6e6; }
 .sources-link:hover,
 .back-link:hover { color: var(--ink); }
 .back-link { margin-bottom: 32px; border-bottom: none; }
