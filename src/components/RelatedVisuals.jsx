@@ -67,6 +67,84 @@ function AgentDoodle() {
   )
 }
 
+// Shared settings so every doodle has the same hand-drawn line.
+const doodleProps = {
+  className: 'doodle',
+  viewBox: '0 0 140 120',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: '2.2',
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': 'true',
+}
+
+// Benchmarks & Evals: a graded test on a clipboard
+function EvalsDoodle() {
+  return (
+    <svg {...doodleProps}>
+      {/* clipboard */}
+      <path d="M44 16 C60 14 82 14 97 16 C99 46 99 82 97 110 C80 112 60 112 44 110 C42 82 42 46 44 16 Z" />
+      <path d="M60 10 C66 9 75 9 80 10 L82 22 C74 24 66 24 58 22 Z" />
+      {/* two right, one wrong */}
+      <path d="M51 40 l4 5 l8 -10" />
+      <path d="M70 40 h20" />
+      <path d="M51 62 l4 5 l8 -10" />
+      <path d="M70 62 h16" />
+      <path d="M52 80 l9 9 M61 80 l-9 9" />
+      <path d="M70 85 h18" />
+      {/* sparkles */}
+      <path d="M22 50 v8 M18 54 h8" />
+      <path d="M118 26 v6 M115 29 h6" />
+    </svg>
+  )
+}
+
+// Jailbreaks: a cracked padlock whose shackle has popped open
+function JailbreakDoodle() {
+  return (
+    <svg {...doodleProps}>
+      {/* shackle, popped out on the right */}
+      <path d="M56 56 V38 C56 18 86 18 86 36 V44" />
+      {/* lock body */}
+      <path d="M44 57 C58 55 82 55 97 57 C99 72 99 92 97 107 C82 109 58 109 44 107 C42 92 42 72 44 57 Z" />
+      {/* keyhole */}
+      <circle cx="70" cy="76" r="5" />
+      <path d="M70 81 v10" />
+      {/* crack */}
+      <path d="M92 59 l-7 9 l5 5 l-6 9" />
+      {/* pop lines */}
+      <path d="M95 30 l9 -5 M97 41 h10" />
+      {/* sparkles */}
+      <path d="M24 44 v8 M20 48 h8" />
+      <path d="M116 78 v6 M113 81 h6" />
+    </svg>
+  )
+}
+
+// Hallucination: a thought cloud with a dreamed-up moon and stars
+function HallucinationDoodle() {
+  return (
+    <svg {...doodleProps}>
+      <g transform="translate(0 12)">
+      {/* cloud */}
+      <path d="M40 50 C32 50 30 38 38 34 C36 22 52 18 58 26 C62 14 82 14 86 24 C94 16 110 24 104 36 C114 40 110 56 100 56 C98 66 84 66 80 60 C74 68 58 66 56 58 C48 62 38 58 40 50 Z" />
+      {/* trailing thought bubbles */}
+      <circle cx="46" cy="76" r="5" />
+      <circle cx="36" cy="90" r="3.5" />
+      <circle cx="29" cy="101" r="2" />
+      {/* moon and stars inside */}
+      <path d="M70 29 C60 31 58 48 72 51 C64 46 64 35 70 29 Z" />
+      <path d="M88 33 v12 M82 39 h12" />
+      <path d="M80 49 v4 M78 51 h4" />
+      {/* sparkles */}
+      <path d="M116 80 v8 M112 84 h8" />
+      <path d="M100 98 v5 M97.5 100.5 h5" />
+      </g>
+    </svg>
+  )
+}
+
 function HuggingFaceLogo() {
   return <img className="hf-logo" src={huggingfaceLogo} alt="" />
 }
@@ -76,4 +154,7 @@ export const RELATED_VISUALS = {
   blackbox: <BlackBox />,
   agents: <AgentDoodle />,
   huggingface: <HuggingFaceLogo />,
+  evals: <EvalsDoodle />,
+  jailbreaks: <JailbreakDoodle />,
+  hallucination: <HallucinationDoodle />,
 }

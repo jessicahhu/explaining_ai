@@ -1,15 +1,13 @@
 /**
- * Sources & additional resources page (served at /sources.html).
+ * Sources & Additional Resources page (served at /sources.html).
  * Add entries to the lists below.
  */
 
 // { title, url, note? }
 const SOURCES = [
-  { title: 'Source title', url: '#', note: 'Add sources here.' },
 ]
 
 const RESOURCES = [
-  { title: 'Resource title', url: '#', note: 'Add additional resources here.' },
 ]
 
 function LinkList({ items }) {
@@ -31,18 +29,15 @@ export default function Sources() {
       <a className="back-link" href="./">← Back</a>
 
       <header className="page-header">
-        <h1>Sources &amp; additional resources</h1>
+        <h1>Sources &amp; Additional Resources</h1>
       </header>
 
       <section>
-        <h2>Sources</h2>
         <LinkList items={SOURCES} />
       </section>
 
       <section>
-        <h2>Additional resources</h2>
         <LinkList items={RESOURCES} />
-      </section>
-    </main>
+      </section>    </main>
   )
 }

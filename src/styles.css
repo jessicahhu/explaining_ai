@@ -674,6 +674,8 @@ html, body {
 .related-card:hover .black-box { transform: rotate(-4deg) scale(1.05); }
 
 .agent-doodle { width: 92px; height: 80px; color: #1a1a1a; }
+.doodle { width: 92px; height: 80px; color: #1a1a1a; transition: transform 0.2s; }
+.related-card:hover .doodle { transform: rotate(-3deg); }
 .hf-logo { width: 68px; height: 68px; transition: transform 0.2s; }
 .related-card:hover .hf-logo { transform: scale(1.08); }
 .related-card:hover .agent-doodle { transform: rotate(-3deg); transition: transform 0.2s; }
@@ -691,6 +693,14 @@ html, body {
   transition: color 0.15s;
 }
 .sources-link { margin: 64px 0 48px; }
+
+/* section under the chat mockup on the home page */
+.open-problems { margin-top: 64px; }
+.open-problems h2 {
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
 .sources-link:hover,
 .back-link:hover { color: var(--ink); }
 .back-link { margin-bottom: 32px; border-bottom: none; }

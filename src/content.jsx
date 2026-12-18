@@ -8,7 +8,7 @@
  *   related  – list of other ids, shown as clickable cards under "Related" (optional)
  *
  * Entries don't have to belong to a part of the mockup: they can be reached
- * only through Related cards: Models → Black Box / Agents / Harness / HuggingFace, then Agents → Harness.
+ * only through Related cards: Models → Black Box / Agents & Tools / Harness / HuggingFace, then Agents & Tools → Harness.
  */
 
 export const HOTSPOTS = {
@@ -109,6 +109,30 @@ export const HOTSPOTS = {
       </>
     ),
   },
+  finetuning: {
+    title: 'Fine-tuning',
+    subtitle: 'Examples: a customer-support bot, a medical model, a model that writes in your style',
+    body: (
+      <>
+        <p>
+          Fine-tuning is extra training on a model that is already trained:
+          it’s how you customize a model for one specific job.
+        </p>
+        <p>
+          Instead of training a new model from scratch, you take an existing
+          one and train it a little more on a small, focused set of examples,
+          like a company’s past support chats. The model keeps everything it
+          already knows and gets better at that one job. In simple terms, this
+          is a trained apprentice getting on-the-job training at a new company.
+        </p>
+        <p>
+          For example, people often download an open-source model from
+          HuggingFace and fine-tune it on their own data. Fine-tuning is much
+          cheaper and faster than training a model from scratch.
+        </p>
+      </>
+    ),
+  },
   safety: {
     title: 'Safety & Alignment',
     subtitle: 'Examples: red-teaming, Constitutional AI, model evaluations',
@@ -133,7 +157,36 @@ export const HOTSPOTS = {
         </p>
       </>
     ),
-    related: ['evals', 'hallucination'],
+    related: ['evals', 'hallucination', 'jailbreaks'],
+  },
+  jailbreaks: {
+    title: 'Jailbreaks',
+    subtitle: 'Examples: role-play tricks, “ignore your previous instructions,” prompt injection',
+    body: (
+      <>
+        <p>
+          A jailbreak is a trick to get a model to break its own safety rules:
+          it’s how people try to get around a refusal.
+        </p>
+        <p>
+          Instead of asking for something harmful directly, a jailbreak hides
+          the request. For example, someone might ask the model to pretend to
+          be a character with no rules, or split a harmful request into pieces
+          that each look harmless. In simple terms, this is someone trying to
+          talk the apprentice into a job it knows it should turn down.
+        </p>
+        <p>
+          <strong>Prompt injection.</strong> A related attack where harmful
+          instructions are hidden inside something the model reads, like a web
+          page or an email. This is especially risky for agents, since they
+          read things on their own and can take real actions.
+        </p>
+        <p>
+          AI companies test for jailbreaks during red-teaming and train models
+          to resist them, but new jailbreaks keep being found.
+        </p>
+      </>
+    ),
   },
   thinking: {
     title: 'Chain of Thought',
@@ -224,7 +277,37 @@ export const HOTSPOTS = {
     ),
   },
   blackbox: {
-    title: '“Black Box”',
+    title: '“Black Box” & Interpretability',
+    subtitle: 'Examples: neural networks, weights, mechanistic interpretability',
+    body: (
+      <>
+        <p>
+          A model is called a “black box” because we can see what goes in and
+          what comes out, but not why: interpretability is the research that
+          tries to open the box.
+        </p>
+        <p>
+          <strong>Black box.</strong> Inside, a model is a neural network made
+          of billions of numbers called weights. Nobody writes these numbers
+          by hand: they are set automatically during training. So even the
+          people who build a model can’t simply read off why it gave a certain
+          answer. In simple terms, this is an apprentice who does great work
+          but can’t explain how they think.
+        </p>
+        <p>
+          <strong>Interpretability.</strong> Researchers study a model’s
+          insides to find out what its weights mean, for example which parts
+          of the model light up for a certain idea, like “the Golden Gate
+          Bridge” or “being deceptive.” In simple terms, this is like doing a
+          brain scan on the apprentice.
+        </p>
+        <p>
+          Interpretability matters for safety: if we can see what a model is
+          actually thinking, we can catch problems like hidden goals or lying
+          before they cause harm.
+        </p>
+      </>
+    ),
   },
   huggingface: {
     title: 'HuggingFace',
@@ -239,7 +322,36 @@ export const HOTSPOTS = {
     ),
   },
   agents: {
-    title: 'Agents',
+    title: 'Agents & Tools',
+    subtitle: 'Examples: web search, running code, reading and writing files, using a browser',
+    body: (
+      <>
+        <p>
+          An agent is a model that can take actions to finish a task, not only
+          answer questions: it’s what you get when you give a model tools and
+          let it work on its own.
+        </p>
+        <p>
+          <strong>Tools.</strong> A tool is anything a model can use outside of
+          writing text, like searching the web, running code, or opening a
+          file. The model decides when it needs a tool, asks to use it, and
+          reads the result. In simple terms, tools are the apprentice’s
+          toolbox.
+        </p>
+        <p>
+          <strong>Agents.</strong> An agent uses tools in a loop: it makes a
+          plan, takes a step, checks what happened, and decides what to do
+          next, until the task is done. In simple terms, this is the apprentice
+          being trusted to finish a whole job without someone checking every
+          step.
+        </p>
+        <p>
+          For example, a coding agent like Claude Code can read your files,
+          write new code, run tests, and fix its own mistakes. The harness is
+          what gives the agent its tools.
+        </p>
+      </>
+    ),
     related: ['harness'],
   },
 

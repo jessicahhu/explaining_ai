@@ -97,6 +97,10 @@ export default function App() {
           </ChatMockup>
         </div>
 
+        <section className="open-problems">
+          <h2>Open Problems in AI</h2>
+        </section>
+
         <a className="sources-link" href="sources.html">
           Sources &amp; Additional Resources <span aria-hidden="true">→</span>
         </a>

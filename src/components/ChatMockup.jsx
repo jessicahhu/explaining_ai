@@ -154,6 +154,9 @@ export default function ChatMockup({ frozen, onActivate, dimmed, children }) {
           <Hotspot id="posttraining" className="stage" label="About post-training">
             Post-training
           </Hotspot>
+          <Hotspot id="finetuning" className="stage" label="About fine-tuning">
+            Fine-tuning
+          </Hotspot>
           <Hotspot id="memory" className="stage" label="About memory">
             Memory
           </Hotspot>
